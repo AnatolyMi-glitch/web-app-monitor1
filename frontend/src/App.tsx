@@ -1,5 +1,7 @@
-function App() {
-  return <div>Система мониторинга веб-приложений</div>;
-}
+import axios from 'axios';
 
-export default App;
+export const apiClient = axios.create({
+  baseURL: import.meta.env.VITE_API_BASE_URL,
+  timeout: 10000,
+  headers: { 'Content-Type': 'application/json' },
+});
